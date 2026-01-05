@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suzy’s Salon</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #333;
+}
+
+header {
+  background: linear-gradient(135deg, #f7c6d9, #fff);
+  text-align: center;
+  padding: 80px 20px;
+}
+
+header h1 {
+  font-size: 52px;
+  color: #b03060;
+  margin: 0;
+}
+
+.quote {
+  font-style: italic;
+  color: #8b3a62;
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.services {
+  background: #fff0f5;
+}
+
+.services ul {
+  list-style: none;
+  padding: 0;
+}
+
+.services li {
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.booking {
+  background: #ffffff;
+}
+
+form {
+  max-width: 420px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #f2a7c6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  background: #b03060;
+  color: white;
+  border: none;
+  padding: 15px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8b3a62;
+}
+
+#msg {
+  margin-top: 15px;
+  color: #b03060;
+}
+
+footer {
+  background: #f7c6d9;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Suzy’s Salon</h1>
+  <p class="quote">“Elegance begins at your fingertips.”</p>
+</header>
+
+<section>
+  <p class="quote">
+    “Luxury is not a trend — it’s a feeling you wear on your nails.”
+  </p>
+</section>
+
+<section class="services">
+  <h2>Our Services</h2>
+  <ul>
+    <li>Luxury Manicure</li>
+    <li>Classic Pedicure</li>
+    <li>Gel & Acrylic Nails</li>
+    <li>Custom Nail Art</li>
+    <li>Bridal Nail Design</li>
+  </ul>
+</section>
+
+<section class="booking">
+  <h2>Book Your Appointment</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="date" id="date" required>
+    <textarea id="service" placeholder="What service do you want?" required></textarea>
+
+    <button type="submit">Book Now</button>
+    <div id="msg"></div>
+  </form>
+</section>
+
+<footer>
+  © 2026 Suzy’s Salon · Pink Luxury Nails
+</footer>
+
+<script>
+const form = document.getElementById("bookingForm");
+const msg = document.getElementById("msg");
+
+/* 🔗 PASTE YOUR GOOGLE SCRIPT URL BELOW */
+const SCRIPT_URL = https://docs.google.com/spreadsheets/d/1gLg6wH3pygUSgMuLLXfGvBWCQUVR-IhdW4zARa_XI-I/edit?gid=0#gid=0;
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: name.value,
+    phone: phone.value,
+    email: email.value,
+    date: date.value,
+    service: service.value
+  };
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(() => {
+    msg.innerHTML = "💖 Booking confirmed! We’ll contact you soon.";
+    form.reset();
+  })
+  .catch(() => {
+    msg.innerHTML = "❌ Something went wrong. Please try again.";
+  });
+});
+</script>
+
+</body>
+</html>
